@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.kubeconfig
+kubeconfig
+secrets.local/
+__pycache__/
+.venv/
+node_modules/
+audit/before/
+audit/after/
+evidence/
