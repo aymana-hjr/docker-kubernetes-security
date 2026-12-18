@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+*.pem
+*.key
+*.kubeconfig
+secrets.local/
+security/
+audit/
+evidence/
+documentation/
+tests/
+kubernetes/
+__pycache__/
+**/__pycache__/
+.venv/
+**/.venv/
