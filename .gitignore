@@ -35,3 +35,6 @@ evidence/raw/
 # Fichiers temporaires
 *.tmp
 *.log
+# Donnees privees
+secrets.local/
+audit/
