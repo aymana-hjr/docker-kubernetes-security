@@ -1,14 +1,37 @@
+# Secrets et identifiants
 .env
 .env.*
 !.env.example
+!.env.template
 *.pem
 *.key
-*.kubeconfig
-kubeconfig
-secrets.local/
+*.p12
+*.pfx
+*kubeconfig*
+
+# Python
 __pycache__/
+*.pyc
 .venv/
+venv/
+
+# Node.js
 node_modules/
-audit/before/
-audit/after/
-evidence/
+
+# Sauvegardes
+backups/
+*.dump
+*.sql.gz
+
+# Fichiers sensibles locaux
+*.local.yaml
+*.local.json
+evidence/raw/
+
+# IDE
+.vscode/
+.idea/
+
+# Fichiers temporaires
+*.tmp
+*.log

@@ -1,0 +1,67 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: kube-bench
+  namespace: security-audit
+
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+
+  template:
+    metadata:
+      labels:
+        app: kube-bench
+
+    spec:
+      hostPID: true
+      automountServiceAccountToken: false
+      restartPolicy: Never
+
+      nodeSelector:
+        kubernetes.io/hostname: security-lab
+
+
+      containers:
+        - name: kube-bench
+          image: aquasec/kube-bench:latest
+          imagePullPolicy: Never
+          command:
+            - kube-bench
+            - run
+            - --benchmark
+            - cis-2.0
+
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+
+          volumeMounts:
+            - name: kubernetes-manifests
+              mountPath: /etc/kubernetes/manifests
+              readOnly: true
+            - name: kubelet-config
+              mountPath: /var/lib/kubelet/config.yaml
+              readOnly: true
+
+            - name: systemd
+              mountPath: /etc/systemd/system
+              readOnly: true
+
+      volumes:
+        - name: kubernetes-manifests
+          hostPath:
+            path: /etc/kubernetes/manifests
+            type: Directory
+
+        - name: kubelet-config
+          hostPath:
+            path: /var/lib/kubelet/config.yaml
+            type: File
+
+        - name: systemd
+          hostPath:
+            path: /etc/systemd/system
+            type: Directory            
+        

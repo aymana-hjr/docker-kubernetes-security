@@ -1,0 +1,22 @@
+FROM mysql:8.4@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
+
+USER root
+
+COPY --chown=0:999 --chmod=440 \
+    application/database/init.sql \
+    /docker-entrypoint-initdb.d/init.sql
+
+
+RUN chown 999:999 /var/lib/mysql /var/run/mysqld && \
+    chmod 700 /var/lib/mysql && \
+    chmod 750 /var/run/mysqld
+
+USER 999:999
+
+EXPOSE 3306
+
+HEALTHCHECK --interval=30s --timeout=5s \
+    --start-period=60s --retries=3 \
+    CMD mysqladmin ping -h 127.0.0.1 --silent || exit 1
+
+CMD ["mysqld"]   

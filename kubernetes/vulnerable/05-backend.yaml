@@ -20,9 +20,9 @@ spec:
           ports:
             - containerPort: 5000
 
-          env_from:
+          envFrom:
             - configMapRef:
-              name: securetask-config
+                name: securetask-config
 
           env:
             - name: DB_PASSWORD
@@ -30,6 +30,7 @@ spec:
                 secretKeyRef:
                   name: securetask-secret
                   key: DB_PASSWORD
+
 ---
 apiVersion: v1
 kind: Service
@@ -42,4 +43,4 @@ spec:
     app: backend
   ports:
     - port: 5000
-      targetPort: 5000                                 
+      targetPort: 5000

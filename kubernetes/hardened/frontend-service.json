@@ -1,0 +1,21 @@
+﻿{
+    "spec":  {
+                 "selector":  {
+                                  "app":  "frontend"
+                              },
+                 "ports":  [
+                               {
+                                   "port":  80,
+                                   "protocol":  "TCP",
+                                   "targetPort":  8080
+                               }
+                           ],
+                 "type":  "ClusterIP"
+             },
+    "metadata":  {
+                     "namespace":  "securetask",
+                     "name":  "frontend"
+                 },
+    "apiVersion":  "v1",
+    "kind":  "Service"
+}

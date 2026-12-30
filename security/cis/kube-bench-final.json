@@ -1,0 +1,84 @@
+﻿{
+    "apiVersion":  "batch/v1",
+    "kind":  "Job",
+    "metadata":  {
+                     "name":  "kube-bench-final",
+                     "namespace":  "security-audit"
+                 },
+    "spec":  {
+                 "activeDeadlineSeconds":  600,
+                 "backoffLimit":  0,
+                 "template":  {
+                                  "metadata":  {
+                                                   "labels":  {
+                                                                  "app":  "kube-bench"
+                                                              }
+                                               },
+                                  "spec":  {
+                                               "automountServiceAccountToken":  false,
+                                               "containers":  [
+                                                                  {
+                                                                      "command":  [
+                                                                                      "kube-bench",
+                                                                                      "run",
+                                                                                      "--benchmark",
+                                                                                      "cis-2.0"
+                                                                                  ],
+                                                                      "image":  "aquasec/kube-bench:latest",
+                                                                      "name":  "kube-bench",
+                                                                      "securityContext":  {
+                                                                                              "allowPrivilegeEscalation":  false,
+                                                                                              "privileged":  false
+                                                                                          },
+                                                                      "volumeMounts":  [
+                                                                                           {
+                                                                                               "mountPath":  "/etc/kubernetes/manifests",
+                                                                                               "name":  "kubernetes-manifests",
+                                                                                               "readOnly":  true
+                                                                                           },
+                                                                                           {
+                                                                                               "mountPath":  "/var/lib/kubelet/config.yaml",
+                                                                                               "name":  "kubelet-config",
+                                                                                               "readOnly":  true
+                                                                                           },
+                                                                                           {
+                                                                                               "mountPath":  "/etc/systemd/system",
+                                                                                               "name":  "systemd",
+                                                                                               "readOnly":  true
+                                                                                           }
+                                                                                       ],
+                                                                      "imagePullPolicy":  "Never"
+                                                                  }
+                                                              ],
+                                               "hostPID":  true,
+                                               "nodeSelector":  {
+                                                                    "kubernetes.io/hostname":  "security-lab"
+                                                                },
+                                               "restartPolicy":  "Never",
+                                               "volumes":  [
+                                                               {
+                                                                   "hostPath":  {
+                                                                                    "path":  "/etc/kubernetes/manifests",
+                                                                                    "type":  "Directory"
+                                                                                },
+                                                                   "name":  "kubernetes-manifests"
+                                                               },
+                                                               {
+                                                                   "hostPath":  {
+                                                                                    "path":  "/var/lib/kubelet/config.yaml",
+                                                                                    "type":  "File"
+                                                                                },
+                                                                   "name":  "kubelet-config"
+                                                               },
+                                                               {
+                                                                   "hostPath":  {
+                                                                                    "path":  "/etc/systemd/system",
+                                                                                    "type":  "Directory"
+                                                                                },
+                                                                   "name":  "systemd"
+                                                               }
+                                                           ]
+                                           }
+                              }
+             }
+}

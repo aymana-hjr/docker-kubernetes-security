@@ -1,0 +1,7 @@
+driver:
+  kind: modern_ebpf
+  modernEbpf:
+    leastPrivileged: true
+
+falco:
+  json_output: true
